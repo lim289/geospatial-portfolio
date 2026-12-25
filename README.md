@@ -12,7 +12,7 @@ Schema: PLOT = {synthetic, trees}. For each tree: id, x [0,50] and y [0,24] in l
 
 ## Earth Engine experiment
 
-Paste landcover_gee.js into Earth Engine Code Editor and run. Public rectangular region near Kim Hy, 2021 Sentinel-2 SR Harmonized plus ESA WorldCover v200. Six bands and NDVI, NDWI, NDBI; 100-tree Random Forest; western training area, eastern test area, approximately 2 km gap. Sample scale 20 m. 150 training and 80 test labels per class. classification.jpg is the actual map-rendered preview, not a georeferenced raster. confusion.csv contains observed GEE results (25 December 2026).
+Paste landcover_gee.js into Earth Engine Code Editor and run. Public rectangular region near Kim Hy, 2021 Sentinel-2 SR Harmonized plus ESA WorldCover v200. Six bands and NDVI, NDWI, NDBI; 100-tree Random Forest; western training area, eastern test area, approximately 2 km gap. Sample scale 20 m. 150 training and 80 test labels per class. The actual map-rendered preview is hosted by the public Kim Hỷ viewer and bundled as classification.jpg in the complete source ZIP (not a georeferenced raster). confusion.csv contains observed GEE results (25 December 2026).
 
 Overall agreement: 321/400 = 80.25%; Cohen's kappa 0.753125. Agreement with WorldCover labels is NOT independent field truth or area-weighted accuracy. Do not report as official project results.
 
@@ -33,3 +33,5 @@ Run `node test_companion.js plots.js` to check the synthetic fixture and 200 ind
 `ben_en_monthly_gee.js` is a portable template for comparing the intersection of valid monthly NDVI masks in 2025 and 2026. Draw or import a geometry named `geometry` in Earth Engine. The project geometry is withheld; do not expect the same numbers for another region. Monthly composites use the median of one or more valid observations, not the seasonal three-observation rule.
 
 Live portfolio demonstrations are separate from this repository. This repository contains only synthetic tree data and a public satellite experiment.
+
+The complete offline source archive with the classification preview is available from the Kim Hỷ viewer's Download source and tests button. The GitHub text-code version uses the hosted map preview.
