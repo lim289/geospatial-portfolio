@@ -4,15 +4,15 @@ P=Path(__file__).resolve().parent
 class Verify(unittest.TestCase):
  def test_fixtures(self):
   plots=json.loads((P/'plots.js').read_text().split('=',1)[1].strip().rstrip(';'))
-  self.assertEqual(len(plots),3)
-  self.assertEqual(sum(len(p['trees']) for p in plots),67)
-  for p in plots:
-   self.assertEqual(p['totalRecords'],len(p['trees']))
-   self.assertEqual(len({t['id'] for t in p['trees']}),len(p['trees']))
-   for t in p['trees']:
-    self.assertEqual(set(t),{'id','x','y','h','d','c','b'})
-    self.assertTrue(0<=t['x']<=50 and 0<=t['y']<=24)
-    self.assertTrue(t['h']>0 and t['d']>0)
+  self.assertIs(plots['synthetic'],True)
+  ts=plots['trees']
+  self.assertEqual(len(ts),54)
+  self.assertEqual(len({t['id'] for t in ts}),len(ts))
+  for t in ts:
+   self.assertEqual(set(t),{'id','x','y','h','d','c','base'})
+   self.assertTrue(0<=t['x']<=50 and 0<=t['y']<=24)
+   self.assertTrue(t['h']>0 and t['d']>0 and t['c']>0)
+   self.assertTrue(t['base'] is None or 0<t['base']<t['h'])
  def test_matrix(self):
   with (P/'confusion.csv').open() as f:
    m=[[int(v) for v in r[1:]] for r in list(csv.reader(f))[1:]]
