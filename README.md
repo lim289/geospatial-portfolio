@@ -1,20 +1,23 @@
 # Forest geovisualisation and Earth observation prototypes
 
-Portfolio demonstrations for Quyen Dinh Hieu. Field context and original workflow supplied by the applicant; this implementation and GEE execution were AI-assisted. The applicant should review and independently reproduce before presenting it as personal technical work.
+Portfolio demonstrations for Quyen Dinh Hieu. Field context and original workflow supplied by the applicant; the implementation and GEE execution were AI-assisted. The applicant should review and reproduce the workflow before presenting it as personal technical work.
 
-[Live 3D explorer](https://quyen-dinh-hieu-kim-hy-3d.kh-ng-gian-l-2774.chatgpt.site/) · [Sentinel-2 classification](https://quyen-dinh-hieu-kim-hy-3d.kh-ng-gian-l-2774.chatgpt.site/landcover.html) · [Offline source bundle](https://quyen-dinh-hieu-kim-hy-3d.kh-ng-gian-l-2774.chatgpt.site/source.zip)
+## Run the unified viewer
 
-## Run the viewer
-Open index.html in a modern browser (no package installation). The repository has 67 **synthetic** test trees across three example plots; none are project measurements. The online viewer separately has anonymised examples made from real primary-tree records. Rotate by dragging, zoom, switch plan/profile, filter by height and select trees; nearest-neighbour results describe the displayed layout, not field positions.
+Open index.html in a modern browser. No package installation or external JavaScript library is needed. The viewer and regional satellite classification appear on one page. Legacy landcover.html redirects to the regional section.
 
-Schema: each plot is {alias,totalRecords,trees}. A tree has anonymous id, x [0,50] and y [0,24] in local metres, height h in metres, diameter d in centimetres, crown width c in metres or null, and crown-base height b in metres or null. Missing crown dimensions use schematic estimates. Project GPS, names, plot IDs, species, source paths and raw workbooks are not distributed.
+WebGL renders procedural foliage, tapered stems and branching with measured dimensions in the online demonstration; plan, profile, rotation, zoom, filters, tree picking and nearest-neighbour inspection are available. This repository contains 54 **synthetic** test stems, not actual project measurements. The online viewer separately uses all 72 primary stems of a single real plot, in a rotated local coordinate frame with anonymous stem IDs. The real workbook and actual local measurements are not included.
 
-## Run the Earth Engine example
-Paste landcover_gee.js into the Earth Engine Code Editor and click Run. Public rectangular window near Kim Hy, 2021 Sentinel-2 SR Harmonized plus ESA WorldCover v200. Six bands and NDVI, NDWI, NDBI; 100-tree Random Forest, western training region, eastern test region, approximately 2 km gap. Sample scale 20 m. 150 train and 80 test labels per class. The [live classified map preview](https://quyen-dinh-hieu-kim-hy-3d.kh-ng-gian-l-2774.chatgpt.site/landcover.html) is an actual rendered map preview, not a georeferenced raster. confusion.csv contains observed GEE results (25 December 2026).
+Schema: PLOT = {synthetic, trees}. For each tree: id, x [0,50] and y [0,24] in local metres, height h (m), diameter d (cm), crown width c (m), crown-base height base (m or null); species is optional. Crown shape, branching, and unmeasured crown-base heights are schematic. A level base represents the display footprint, not surveyed terrain. Geographic locations and original stem identifiers are withheld.
 
-Overall agreement: 321/400 = 80.25%; Cohen's kappa 0.753125. Agreement with satellite-derived WorldCover labels is NOT independent ground-truth or area-weighted accuracy. Do not report as official project results.
+## Earth Engine experiment
+
+Paste landcover_gee.js into Earth Engine Code Editor and run. Public rectangular region near Kim Hy, 2021 Sentinel-2 SR Harmonized plus ESA WorldCover v200. Six bands and NDVI, NDWI, NDBI; 100-tree Random Forest; western training area, eastern test area, approximately 2 km gap. Sample scale 20 m. 150 training and 80 test labels per class. classification.jpg is the actual map-rendered preview, not a georeferenced raster. confusion.csv contains observed GEE results (25 December 2026).
+
+Overall agreement: 321/400 = 80.25%; Cohen's kappa 0.753125. Agreement with WorldCover labels is NOT independent field truth or area-weighted accuracy. Do not report as official project results.
 
 ## Tests
-Run `python3 tests.py` with the Python standard library. Checks sample schema, boundaries, unique anonymous tree IDs, expected counts and confusion matrix arithmetic. Run `node --check main.js` and `node --check landcover_gee.js` for JavaScript syntax. Browser interactions are tested separately.
 
-No confidential project location, personal contact data or source workbook is included. 
+Run python3 tests.py and node --check main.js. The former checks schema, coordinate bounds, dimensions, fixture provenance and matrix arithmetic; the latter checks JS syntax. Browser interaction and WebGL should be checked separately.
+
+No raw inventory workbook, project GPS coordinates, original stem IDs or actual field measurements are in this source distribution.
