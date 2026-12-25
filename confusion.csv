@@ -1,0 +1,6 @@
+reference,pred_tree,pred_other_open,pred_cropland,pred_built_up,pred_water
+tree_cover,65,9,2,3,1
+other_open,6,49,19,4,2
+cropland,0,4,60,15,1
+built_up,0,1,10,69,0
+water,0,0,1,1,78
