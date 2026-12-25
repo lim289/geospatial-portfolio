@@ -1,5 +1,5 @@
 // Public regional demonstration, not a project boundary or field validation.
-// Created with AI-assisted implementation for Quyen Dinh Hieu's review.
+// Prepared for Quyen Dinh Hieu's review.
 var aoi = ee.Geometry.Rectangle([105.88,22.09,106.12,22.32],null,false);
 var start='2021-02-01', end='2022-01-01';
 var bands=['B2','B3','B4','B8','B11','B12'];
