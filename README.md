@@ -1,6 +1,6 @@
 # Forest geovisualisation and Earth observation prototypes
 
-Portfolio demonstrations for Quyen Dinh Hieu. Field context and original workflow supplied by the applicant; the implementation and GEE execution were AI-assisted. The applicant should review and reproduce the workflow before presenting it as personal technical work.
+Portfolio demonstrations for Quyen Dinh Hieu. Field context and original workflow supplied by the applicant. The applicant should review and reproduce the workflow before presenting it as personal technical work.
 
 ## Run the unified viewer
 
